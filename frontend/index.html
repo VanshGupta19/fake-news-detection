@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fake News Detection</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* override body padding */
+    body{
+      padding-top:0 !important;
+    }
+
+    .top-wave{
+      background:url('https://svgshare.com/i/viU.svg') no-repeat center/cover;
+      width:100%;
+      height:120px;
+      position:absolute;
+      top:0;
+      left:0;
+      transform:rotate(180deg);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #6B21A8, #9333EA);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 120px 20px 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: #E9D5FF;
+    }
+
+    .hero button {
+      background: white;
+      color: #6B21A8;
+      font-weight: bold;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hero button:hover {
+      background: #E9D5FF;
+      transform: scale(1.05);
+    }
+
+    .info-section {
+      background: #fff;
+      padding: 60px 30px;
+      text-align: center;
+      color: #4B5563;
+    }
+
+    .info-section h2 {
+      color: #7E22CE;
+      margin-bottom: 20px;
+    }
+
+    .info-section p {
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-wave"></div>
+
+  <div class="hero">
+    <h3 style="font-weight:300; letter-spacing:2px; margin-bottom:10px;">AI Powered Analysis</h3>
+    <h1>Fake News Detection Website</h1>
+    <p>
+      Empowering users to verify the authenticity of online news. Enter any news text and our
+      intelligent system will analyze it for potential fake or misleading information.
+    </p>
+    <a href="auth.html"><button>Get Started</button></a>
+  </div>
+
+  <div class="info-section">
+    <h2>About This Project</h2>
+    <p>
+      This project is developed as a part of the "Introduction to Full Stack Development" Flexi Credit Course.
+      It uses HTML, CSS, JavaScript on the frontend, and Node.js, Express, and MongoDB on the backend.
+      The system allows users to register, login, and analyze news text using keyword-based automated detection.
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* GLOBAL */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f5f7ff;
+  padding-top:60px; /* space for navbar */
+}
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  padding:12px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#7E22CE;
+  color:white;
+  font-weight:600;
+  z-index:100;
+}
+
+.navbar a{
+  color:white;
+  margin-left:22px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.navbar a:hover{
+  text-decoration:underline;
+}
+
+/* AUTH PAGE */
+.auth-wrapper{
+  background:linear-gradient(135deg, #6B21A8, #9333EA);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.auth-box{
+  background:white;
+  padding:40px 35px;
+  width:430px;
+  border-radius:16px;
+  box-shadow:0 0 22px rgba(0,0,0,0.15);
+  text-align:center;
+}
+
+.auth-box h2{
+  font-weight:600;
+  color:#3B0764;
+  margin-bottom:20px;
+}
+
+.tabbar{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.tabbar button{
+  background:#E5E7EB;
+  color:#4B5563;
+  padding:8px 18px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+}
+
+.tabbar button.active{
+  background:#9333EA;
+  color:white;
+}
+
+.auth-box input{
+  width:100%;
+  padding:14px;
+  border:1px solid #D1D5DB;
+  border-radius:12px;
+  margin-bottom:20px;
+  font-size:16px;
+  transition:0.2s;
+}
+
+.auth-box input:focus{
+  border-color:#9333EA;
+  box-shadow:0 0 6px rgba(147,51,234,0.3);
+}
+
+.hidden{
+  display:none;
+}
+
+#loginBox, #signupBox{
+  animation:fadeIn .35s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(8px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* DETECT + RESULT PAGES */
+.container{
+  width:60%;
+  margin:100px auto;
+  background:white;
+  padding:40px;
+  border-radius:16px;
+  box-shadow:0 0 20px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+textarea{
+  width:100%;
+  border:2px solid #7E22CE;
+  border-radius:12px;
+  padding:12px;
+  font-size:16px;
+}
+
+button{
+  background:#7E22CE;
+  border:none;
+  color:white;
+  padding:12px 28px;
+  border-radius:12px;
+  font-size:17px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+button:hover{
+  opacity:0.85;
+}

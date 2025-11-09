@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detect Fake News</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR (only after login page) -->
+  <div class="navbar">
+    <div class="nav-left">Fake News Detector</div>
+    <div class="nav-right">
+      <span id="navUser"></span>
+      <a href="index.html">Home</a>
+      <a href="detect.html">Detect</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Enter News Text</h2>
+    <textarea id="news" rows="8"></textarea>
+    <button onclick="detect()">Detect</button>
+  </div>
+
+  <script>
+    const API = "http://localhost:5000";
+
+    // if not logged in → back to login
+    const token = localStorage.getItem("token");
+    if (!token) window.location.href = "auth.html";
+
+    // show username
+    document.getElementById("navUser").innerText = "Welcome, " + (localStorage.getItem("userName") || "");
+
+    async function detect(){
+      const newsText = document.getElementById("news").value;
+      
+      const res = await fetch(API+"/api/detect",{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Authorization":"Bearer "+token
+        },
+        body:JSON.stringify({newsText})
+      });
+
+      if(res.status===401){ logout(); return; }
+
+      const data = await res.json();
+      window.location.href = "result.html?result=" + data.result;
+    }
+
+    function logout(){
+      localStorage.removeItem("token");
+      localStorage.removeItem("userName");
+      window.location.href = "auth.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">Fake News Detector</div>
+    <div class="nav-right">
+      <span id="navUser"></span>
+      <a href="index.html">Home</a>
+      <a href="detect.html">Detect</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="container" id="resultBox">
+    <h2 id="res"></h2>
+    <a href="detect.html"><button>Test Another News</button></a>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+    if (!token) window.location.href = "auth.html";
+
+    document.getElementById("navUser").innerText = "Welcome, " + (localStorage.getItem("userName") || "");
+
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result") || "";
+    const h = document.getElementById("res");
+    h.innerText = "This news is: " + result;
+
+    const box = document.getElementById("resultBox");
+
+    if(result.toLowerCase()==="fake"){
+      box.style.border = "3px solid #DC2626"; // red
+      box.style.boxShadow = "0 0 16px rgba(220,38,38,0.4)";
+      h.style.color = "#DC2626";
+    } else {
+      box.style.border = "3px solid #16A34A"; // green
+      box.style.boxShadow = "0 0 16px rgba(22,163,74,0.4)";
+      h.style.color = "#16A34A";
+    }
+
+    function logout(){
+      localStorage.removeItem("token");
+      localStorage.removeItem("userName");
+      window.location.href = "auth.html";
+    }
+  </script>
+
+</body>
+</html>
